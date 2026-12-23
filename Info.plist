@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>AdobeSave</string>
+	<key>CFBundleIconFile</key>
+	<string>AdobeSave.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.figedi.AdobeSave</string>
+	<key>CFBundleName</key>
+	<string>AdobeSave</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.2</string>
+	<key>CFBundleVersion</key>
+	<string>3</string>
+	<key>SUFeedURL</key>
+	<string>https://github.com/Figedi/AdobeSave/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>sQ6Jpreh/oODzx6y6hOgiMUvahQe0CqGDn0zOeYu+rI=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUAllowsAutomaticUpdates</key>
+	<false/>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+	<key>SURequireSignedFeed</key>
+	<true/>
+	<key>SURequireFeedBundleIdentifier</key>
+	<true/>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Check which open Adobe documents have unsaved changes so reminders stop after saving.</string>
+</dict>
+</plist>
