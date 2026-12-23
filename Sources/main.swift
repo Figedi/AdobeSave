@@ -26,7 +26,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, SPUSta
     private var keyMonitor: Any?
     private var banner: NSPanel?
     private var playback: Timer?
+    #if DEVELOPMENT
     private var testing = false
+    #else
+    private let testing = false
+    #endif
     private var gestures = SaveGesture.Kind.allCases.shuffled()
     private var messages = SaveLine.lines.shuffled()
     private var loginError: String?
@@ -68,10 +72,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, SPUSta
                 var alerts: [Int] = []
                 for (editor, docs, mode) in readings where self.editors.contains(where: { $0.pid == editor.pid }) {
                     let pid = editor.pid
+                    #if DEVELOPMENT
                     if self.modes[pid] == nil, CommandLine.arguments.contains("--diagnostics") {
                         let status = "\(editor.name) · \(mode) · \(docs.map { String($0.values.filter { $0 }.count) } ?? "unknown") unsaved\n"
                         FileHandle.standardOutput.write(Data(status.utf8))
                     }
+                    #endif
                     self.modes[pid] = mode
                     self.clocks[pid, default: Reminder()].observe(docs, at: now)
                     if let level = self.clocks[pid]?.due(at: now) {
@@ -111,7 +117,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, SPUSta
         animateSave()
     }
 
-    @objc private func animateSave() {
+    #if DEVELOPMENT
+    @objc
+    #endif
+    private func animateSave() {
         let blob = banner?.contentView as? Blob
         guard blob?.saveElapsed == nil else { return }
         playback?.invalidate()
@@ -159,7 +168,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, SPUSta
         playback = nil
         banner?.orderOut(nil)
         banner = nil
+        #if DEVELOPMENT
         testing = false
+        #endif
         updateKeyMonitor()
     }
 
@@ -189,7 +200,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, SPUSta
         panel.contentView = blob
         panel.orderFrontRegardless()
         banner = panel
+        #if DEVELOPMENT
         testing = preview
+        #endif
         updateKeyMonitor()
         let start = ProcessInfo.processInfo.systemUptime
         let timer = Timer(timeInterval: reduced ? stage.duration : 1 / 60, repeats: !reduced) { [weak self] _ in
@@ -235,6 +248,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, SPUSta
         menu.addItem(.separator())
         _ = add("Remind after 10, 20, 30 and 60 min")
         add("Settings…", #selector(showSettings)).keyEquivalent = ","
+        #if DEVELOPMENT
         let admin = NSMenu(title: "Admin")
         add("Admin").submenu = admin
         for stage in Stage.allCases {
@@ -250,6 +264,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, SPUSta
         if testing {
             admin.addItem(withTitle: "Stop preview", action: #selector(stopPreview), keyEquivalent: "").target = self
         }
+        #endif
         menu.addItem(.separator())
         let updateTitle = availableUpdate.map { "Update to AdobeSave \($0)…" } ?? "Check for Updates…"
         add(updateTitle, #selector(SPUStandardUpdaterController.checkForUpdates(_:))).target = updates
@@ -294,11 +309,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, SPUSta
         clocks[pid_t(sender.tag)]?.acknowledge(at: Date())
         updateIcon()
     }
+    #if DEVELOPMENT
     @objc private func preview(_ sender: NSMenuItem) {
         guard let stage = Stage(rawValue: sender.tag), banner == nil || testing else { return }
         show(stage, preview: true)
     }
     @objc private func stopPreview() { if testing { clearBanner(); updateIcon() } }
+    #endif
     @objc private func toggleLogin() {
         let service = SMAppService.mainApp
         loginError = nil

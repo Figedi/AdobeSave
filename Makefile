@@ -10,18 +10,19 @@ VERSION := $(shell plutil -extract CFBundleShortVersionString raw Info.plist)
 RELEASE := build/releases/$(VERSION)
 DMG := $(RELEASE)/AdobeSave-$(VERSION).dmg
 
-.PHONY: build run test clean dmg release publish
+.PHONY: build distribution run test clean dmg release publish
 $(SPARKLE)/.ready: scripts/sparkle.sh
 	bash scripts/sparkle.sh
 
-build: $(SPARKLE)/.ready
+distribution dmg: APP := build/distribution/AdobeSave.app
+build distribution: $(SPARKLE)/.ready
 	mkdir -p $(APP)/Contents/MacOS $(APP)/Contents/Resources build/cache
 	ditto $(SPARKLE)/Sparkle.framework $(APP)/Contents/Frameworks/Sparkle.framework
 	cp $(SPARKLE)/LICENSE $(APP)/Contents/Resources/Sparkle-LICENSE.txt
 	cp Info.plist $(APP)/Contents/
 	cp Resources/AdobeSave.icns $(APP)/Contents/Resources/
 	plutil -lint $(APP)/Contents/Info.plist
-	$(SWIFT) -O -F $(SPARKLE) -framework Sparkle -Xlinker -rpath -Xlinker @executable_path/../Frameworks Sources/*.swift -o $(APP)/Contents/MacOS/AdobeSave
+	$(SWIFT) $(if $(filter build,$@),-D DEVELOPMENT) -O -F $(SPARKLE) -framework Sparkle -Xlinker -rpath -Xlinker @executable_path/../Frameworks Sources/*.swift -o $(APP)/Contents/MacOS/AdobeSave
 	codesign --force --sign "$(SIGNING_IDENTITY)" $(APP)
 	codesign --verify --strict $(APP)
 	touch $(APP)
@@ -42,10 +43,10 @@ test:
 
 clean:
 	@if [ -d build ]; then \
-		find build -mindepth 1 -maxdepth 1 ! -name AdobeSave.app -exec rm -rf {} +; \
+		find build -mindepth 1 -maxdepth 1 ! -name AdobeSave.app ! -name distribution -exec rm -rf {} +; \
 	fi
 
-dmg: build
+dmg: distribution
 	bash scripts/dmg.sh "$(APP)" "$(DMG)"
 	codesign --force --sign "$(SIGNING_IDENTITY)" "$(DMG)"
 	codesign --verify --strict "$(DMG)"

@@ -1,12 +1,20 @@
-Open **Settings…** (⌘,) from the menu bar to choose watched apps, manage permissions and set login and update preferences in one window.
-
-AdobeSave’s source code, downloads and signed updates now live together at [Figedi/AdobeSave](https://github.com/Figedi/AdobeSave).
+The **Admin** menu and reminder previews have been removed from the distributed app in version 1.3 (build 4). They remain available in development builds.
 
 ### Install AdobeSave
 
 For Apple Silicon Macs running macOS 13 or later. Download the **DMG** below, drag **AdobeSave** to **Applications**, eject the disk image, then launch AdobeSave from Applications. Quit any earlier copy first.
 
-This is a locally signed, non-notarized build. macOS may display an unidentified developer warning. Review [Apple’s guidance for opening downloaded apps](https://support.apple.com/en-us/102445) before proceeding.
+### If macOS blocks the first launch
+
+AdobeSave is locally signed and hasn’t been notarized by Apple. If macOS can’t verify the developer or check the app for malicious software, follow these steps only if you trust the download.
+
+1. Try opening **AdobeSave** from **Applications** once, then dismiss the warning.
+2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
+3. Click **Open Anyway** next to AdobeSave. Authenticate if prompted, then confirm **Open**.
+
+If macOS says the app contains malware or will damage your computer, stop. [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445) explains the different warnings.
+
+### Set up reminders
 
 Use the menu bar icon to choose which Adobe apps to watch. Accessibility enables ⌘S feedback and window detection. Automation enables document checks in supported editors. AdobeSave reminds you to save and never saves files for you.
 
