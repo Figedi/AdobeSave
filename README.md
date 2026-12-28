@@ -34,7 +34,7 @@ The reminders are silent and clicks pass right through them. Reduce Motion keeps
 ## Getting started
 
 1. Quit any earlier copy. Open the DMG, drag **AdobeSave** into **Applications**, eject the disk image and launch the installed app.
-2. Click the arrow and tray in the menu bar and open **Settings…** (⌘,). Choose the apps you want to watch. Acrobat and Reader are off by default.
+2. Click the arrow and tray in the menu bar and open **Settings…** (⌘,). Choose the apps you want to watch. Acrobat and Reader are off by default. Lightroom and Lightroom Classic save edits automatically, so AdobeSave skips both.
 3. Allow **Automation** for document checks in supported apps and **Accessibility** for window detection and ⌘S feedback. You can also use a simple timer without either permission.
 
 ### If macOS blocks the first launch
@@ -79,12 +79,12 @@ Local builds use ad hoc signing by default. Override it with `make SIGNING_IDENT
 
 Run these commands from the project directory on the signing Mac. The first build downloads Sparkle 2.11.1 and verifies its SHA-256 checksum. Use the same Keychain signing identity and Sparkle key (account `local.figedi.AdobeSave`) across releases. Keep a secure backup of that key. The release tool compares the public key in Info.plist to the Keychain entry.
 
-1. Quit AdobeSave. Increment both versions in Info.plist. For example, after 1.3 (build 4), run
+1. Quit AdobeSave. Increment both versions in Info.plist. For example, after 1.4 (build 5), run
    ```sh
-   plutil -replace CFBundleShortVersionString -string 1.4 Info.plist
-   plutil -replace CFBundleVersion -string 5 Info.plist
+   plutil -replace CFBundleShortVersionString -string 1.5 Info.plist
+   plutil -replace CFBundleVersion -string 6 Info.plist
    ```
-2. Run `make release` to test, build, sign the app and DMG, and generate and verify the signed feed in `build/releases/1.4/`. Mount the DMG and check it before publishing. Use a fresh release directory for each version.
+2. Run `make release` to test, build, sign the app and DMG, and generate and verify the signed feed in `build/releases/1.5/`. Mount the DMG and check it before publishing. Use a fresh release directory for each version.
 3. Commit the release changes and push to `main`. Run `make publish` to publish the prepared DMG and feed together using GitHub CLI. Use `make publish NOTES=path/to/notes.md` for custom release notes.
 4. Check the latest release URL and use **Check for Updates…** from an older installed Sparkle-enabled version.
 

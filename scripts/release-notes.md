@@ -1,4 +1,4 @@
-The **Admin** menu and reminder previews have been removed from the distributed app in version 1.3 (build 4). They remain available in development builds.
+AdobeSave 1.4 skips Lightroom and Lightroom Classic because they save edits automatically. Neither app appears in Settings or triggers save reminders, even if you previously selected it.
 
 ### Install AdobeSave
 

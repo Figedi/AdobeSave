@@ -11,7 +11,7 @@ enum AdobeMonitor {
     static func isCandidate(bundleID: String, name: String) -> Bool {
         guard bundleID.lowercased().hasPrefix("com.adobe.") else { return false }
         let description = "\(bundleID) \(name)".lowercased()
-        let exclusions = ["helper", "utility", "utilities",
+        let exclusions = ["lightroom", "helper", "utility", "utilities",
                       "creative cloud", "creativecloud", "installer", "uninstaller",
                       "crash", "notification", "ipc", "coresync", "desktopservice"]
         return !exclusions.contains(where: description.contains)
